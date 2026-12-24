@@ -1,10 +1,12 @@
-日本語 | [English](README_EN.md) | [中文](README.md)
+日本語 | [English](README_EN.md) | [中文](README.md) | [Italiano](README_IT.md)
 
 > 日本語版はコミュニティによりメンテナンスされています。内容が最新でない場合は、中文版・英語版を正としてください。
 
 [![GitHub Trending](https://trendshift.io/api/badge/repositories/63696)](https://trendshift.io/repositories/63696)
 
 # AI Berkshire — AI時代のバリュー投資リサーチフレームワーク
+
+AI Berkshire は、[@xbtlin](https://github.com/xbtlin) が個人で立ち上げ、メンテナンスしているオープンソースプロジェクトです。
 
 > 「価格はあなたが払うもの、価値はあなたが得るもの」 — ウォーレン・バフェット
 >

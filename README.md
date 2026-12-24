@@ -1,24 +1,28 @@
-中文 | [English](README_EN.md) | [日本語](README_JA.md)
+中文 | [English](README_EN.md) | [日本語](README_JA.md) | [Italiano](README_IT.md)
 
 [![GitHub Trending](https://trendshift.io/api/badge/repositories/63696)](https://trendshift.io/repositories/63696)
 
 # AI Berkshire - AI 时代的价值投资研究框架
 
+AI Berkshire 是由 [@xbtlin](https://github.com/xbtlin) 个人发起并维护的开源项目。
+
 > "Price is what you pay, value is what you get." — Warren Buffett
 >
 > 用 AI 重新定义投资研究的深度与效率。
 
-**AI Berkshire** 是一套同时兼容 Claude Code 与 Codex 的投资研究 Skill 合集，将巴菲特、芒格、段永平、李录四位价值投资大师的方法论系统化、结构化，通过 AI Agent 实现专业级投资研究。
+**AI Berkshire** 是一套可在 Claude Code、Codex 和 WorkBuddy 中使用的投资研究 Skill 合集，将巴菲特、芒格、段永平、李录四位价值投资大师的方法论系统化、结构化，通过 AI Agent 实现专业级投资研究。
 
-一个人 + Claude Code / Codex = 一个投研团队。
+一个人 + AI Agent = 一个投研团队。
 
 > 📮 **仓库是全量框架，公众号是精选。** 真正值得深研的公司，加上报告之外我自己的判断与取舍，都在微信公众号「**复利炼丹炉**」——[扫码关注 ↓](#精选研究首发于公众号)
+
+> 🎓 **互动财报课程：[复利学堂 · 看懂一家公司](apps/financial-academy/)**。12 章、72 个知识点、48 道章节题与 24 道结业题，含互动实验、错题复习及出师门槛；源码、题库和本地运行说明均已入库。
 
 <!-- REPORTS-BANNER:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2265 份报告（含底稿）· 110 家公司 · 27 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-10-22。
+> 📊 全部 2340 份报告（含底稿）· 115 家公司 · 29 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-24。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -191,6 +195,7 @@ AI Berkshire 确保：**同样的输入 → 结构一致、深度一致的输出
 | Skill | 用途 | 适合场景 |
 |-------|------|---------|
 | [`/investment-research`](skills/investment-research.md) | 四大师综合深度分析 | 对一家上市公司进行全方位投资研究 |
+| [`/investment-research-lite`](skills/investment-research-lite.md) | 四大师综合深度分析（精简版） | 流程同上、规则合并，token 约为原版一半 |
 | [`/company-valuation`](skills/company-valuation.md) | 公司内在价值与估值复核 | 腾讯等重点公司及美股七姐妹：现金流、SOTP、反向估值与可复算验证 |
 | [`/investment-team`](skills/investment-team.md) | 多Agent并行投研团队 | 4个Agent并行研究，最快速、最全面 |
 | [`/management-deep-dive`](skills/management-deep-dive.md) | 管理层纵深研究 | "买股票就是买人"——当管理层是核心变量时深挖 |
@@ -232,6 +237,7 @@ AI Berkshire 确保：**同样的输入 → 结构一致、深度一致的输出
 | [`/dyp-ask`](skills/dyp-ask.md) | 段永平问答 | 以段永平的方式思考任何问题——商业、投资、人生 |
 | [`/financial-data`](skills/financial-data.md) | 财务数据获取与交叉验证规范 | 确保关键数据来自2个独立来源，误差>1%告警 |
 | [`/wechat-article`](skills/wechat-article.md) | 微信公众号文章 | 作者、编辑、读者三Agent协作，产出可发布文章 |
+| [`/eval-bench`](skills/eval-bench.md) | 自动化评测与模型打分 | 26 条 Rubric 去劣质检、双轨 Benchmark 跑分与双盲对比（详见 [evals/README.md](evals/README.md)） |
 
 ### 🔗 搭配 Claude Code 内置的 /deep-research
 
@@ -239,9 +245,39 @@ AI Berkshire 确保：**同样的输入 → 结构一致、深度一致的输出
 
 适合在运行本仓库的个股/行业 skill 之前，先对一个关键事实判断做独立核查。实战示例：[存储涨价周期研究](reports/存储行业/存储涨价周期研究-还能维持几年高价-20260727.md)（106 个检索/验证 Agent，23 条论断三票制交叉验证）、[diffusion LLM 技术路线综述](reports/大模型技术/diffusion-LLM技术路线综述-与AR对比-20260706.md)（25 条论断验证，22 条确认、3 条被证伪）。
 
+### 🧭 按场景串联 Skill
+
+不确定先用哪个 skill 时，按下表从左到右依次运行。前一步结论不值得继续时就停下，不必跑完全程。
+
+| 你的场景 | 推荐顺序 |
+|------|------|
+| 从零了解一个行业 | `/industry-research` → `/industry-funnel` → 对入围公司跑 `/investment-checklist` |
+| 找超级趋势里的产业链瓶颈 | `/bottleneck-hunter` → `/investment-checklist` → `/investment-research` |
+| 从一组公司里快速排除 | `/quality-screen` → `/investment-checklist` |
+| 已有一只股票，想深入研究 | `/investment-checklist`（10 分钟初筛）→ `/investment-research` 或 `/investment-team` → 需要时加 `/management-deep-dive` |
+| 未上市公司 | `/private-company-research` |
+| 决定买入前 | `/thesis-tracker {公司名} 建立论文`，写下核心假设和红线 |
+| 持有期间出财报 | `/earnings-review` → `/thesis-tracker {公司名} 季度检查` |
+| 持仓股价大涨大跌 | `/news-pulse` → 若判断为价值事件，再跑 `/thesis-tracker` |
+| 对比两份投资论文的变化 | `/thesis-drift` |
+| 每季度审视整个组合 | `/portfolio-review`（没有买入论文的持仓会被列为「待建论文」） |
+
 ---
 
 ## 快速开始
+
+> [!IMPORTANT]
+> **请先 `cd` 到本仓库根目录，再启动 Claude Code / Codex。** skill 会调用 `tools/` 下的验算脚本并写入 `reports/`，这些都是相对仓库根目录的路径。在其他目录运行会出现“脚本找不到”。安装时请用下方的安装脚本，不要让 AI 自行猜测安装目录。
+
+### 让 Agent 安装 Skills
+
+打开 WorkBuddy，把本仓库的 GitHub 网址发给 Agent，请它安装这个项目的 Skills。可以直接复制这句话。
+
+```text
+请帮我安装 https://github.com/xbtlin/ai-berkshire 这个项目的 Skills。
+```
+
+其他支持 Skills 的 Agent Harness 也可以尝试同样的方式，维护者尚未实测。
 
 ### 成本与模型选择
 
@@ -393,6 +429,11 @@ REM 可选：安装 Codex slash prompts
 ```text
 /prompts:investment-research 腾讯
 ```
+
+> [!NOTE]
+> **联网权限**：投研 skill 需要联网获取最新行情和财报。Claude Code 用户请把 `WebSearch` 加入 `permissions.allow`（或运行 `/permissions` 勾选）；Codex 用户如果看到“外部网络受限”，请在 Codex 的沙箱/审批设置中开启网络访问与网页搜索。未联网时模型只能按训练知识作答，数据会停留在训练截止日。
+>
+> **其他客户端**：除 Claude Code、Codex 和 WorkBuddy 外，维护者没有实测其他客户端。`codex-skills/*/SKILL.md` 采用通用 SKILL.md 格式，OpenCode、GitHub Copilot CLI 等客户端可以直接导入。不支持团队编排 API 的客户端，会把各角色改为独立并行子任务执行。主仓库不单独维护第三方客户端的安装脚本。
 
 ---
 
@@ -664,18 +705,15 @@ REM 可选：安装 Codex slash prompts
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2265 份报告 · 110 家公司 · 27 个专题 · 更新至 2026-10-22
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2340 份报告 · 115 家公司 · 29 个专题 · 更新至 2026-12-24
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
-| 2026-10-22 | [泡泡玛特-公众号-段永平发言实录](reports/泡泡玛特/泡泡玛特-公众号-段永平发言实录-20261022.md) | 泡泡玛特 |
-| 2026-10-21 | [网易研究：三成市值是净现金的游戏现金流，125美元处在观望区，115美元以下分批](reports/网易/网易研究报告-20261021.md) | 网易 |
-| 2026-10-21 | [理想汽车：市值约等于净现金，经营业务只被定价约230亿元](reports/理想汽车/理想汽车研究报告-20261021.md) | 理想汽车 |
-| 2026-10-21 | [滴滴全球研究：国内出行赚的钱正被海外外卖烧掉，场外价格已打到基准价值一半](reports/滴滴/滴滴研究报告-20261021.md) | 滴滴 |
-| 2026-10-21 | [泡泡玛特机构调研汇总：短期修复分歧、营业额与利润展望](reports/泡泡玛特/泡泡玛特-机构调研汇总与经营展望-20261021.md) | 泡泡玛特 |
-| 2026-10-21 | [汽车之家：市值约等于净现金，收入一年少三成，买的是现金怎么回到股东手里](reports/汽车之家/汽车之家研究报告-20261021.md) | 汽车之家 |
+| 2026-12-24 | [读 Anthropic｜AI 批量造出强化学习环境，谁来挑那 2%？](reports/AI产业研究/Anthropic-AI如何改变AI研究-20261224.md) | AI产业研究 |
+| 2026-12-22 | [五粮液值不值 75 元？从每吨酒赚多少钱，算到每年能不能分 200 亿](reports/五粮液/五粮液-research-20261222.md) | 五粮液 |
+| 2026-12-22 | [当智能越来越廉价，普通打工人的未来在哪里？](reports/AI产业研究/公众号-当智能越来越廉价普通打工人的未来在哪里-20261222.md) | AI产业研究 |
 
 <!-- REPORTS-INDEX:END -->
 
@@ -721,6 +759,28 @@ REM 可选：安装 Codex slash prompts
 
 **设计原则**：所有计算使用 Python `decimal.Decimal`（精确十进制），非 `float`（浮点近似）。`0.1 + 0.2 = 0.3` 在金融场景中不允许失败。
 
+### 自动化评测体系（`evals/`）
+
+[十年归母利润预测评测](evals/long_horizon/panel/README.md) 覆盖 [50 家公司](evals/long_horizon/panel/companies.md)、11 个行业。调整提示词、单位或局部推演后，用 `forecast daily` 排错，2 家固定、4 家轮换。更换模型、修改评分或准备发布前，用 `forecast full` 检查开发组与公开验证组各 25 家。两档默认只复算既有数值答卷，不调用模型。实际测试新方法时加 `--live` 并配置预测模型、独立裁判和输出路径。
+
+```bash
+# 日常快测和全面测试的调用预算
+python3 -S evals/run_eval.py forecast daily --round 1 --plan
+python3 -S evals/run_eval.py forecast full --plan
+```
+
+修改投研技能后，可以用 [评测指南](evals/README.md) 中的配对实验验证收益。16 道闭卷题分为开发和公开验证两组，另有 48 项独立数值核算、26 条评分规则和 4 道联网观察题。改题库或裁判时，用[评测团队流程](evals/TEAM.md)复核覆盖范围和误判，CI 自动检查 228 条算式与引文样例。
+
+```bash
+# 运行与 PR 一致的离线检查
+python3 -S evals/offline.py
+
+# 预览完整研究版与精简版的题目和调用预算
+python3 evals/run_eval.py rsi --skill investment-research --candidate-file skills/investment-research-lite.md --plan
+```
+
+离线检查不调用模型。正式实验先校准裁判，再交替运行基线与候选，输出逐题增益、回归和待复核项。最终由维护者确认是否合并。单篇质检和模型横评仍可用 [`/eval-bench`](skills/eval-bench.md)。
+
 ---
 
 ## 未来方向
@@ -757,3 +817,4 @@ MIT License
     <img alt="Star History Chart" src="assets/star-history.svg">
   </picture>
 </a>
+
